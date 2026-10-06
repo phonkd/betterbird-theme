@@ -1,0 +1,269 @@
+/* Betterbird 153: restrained, Apple Mail inspired three-pane styling. */
+:root {
+  --mail-sidebar: #f2f3f5;
+  --mail-surface: #ffffff;
+  --mail-toolbar: #f8f8fa;
+  --mail-text: #24262b;
+  --mail-muted: #68707b;
+  --mail-line: #dfe2e7;
+  --mail-hover: #e8ebf0;
+  --mail-accent: #1677d2;
+  --mail-card: #ffffff;
+  --mail-selection: #dceafb;
+  --mail-selection-line: #9ec5ef;
+  --mail-sidebar-item: #fafbfc;
+  --mail-sidebar-selected: #e1ecfa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mail-sidebar: #25282e;
+    --mail-surface: #1d2025;
+    --mail-toolbar: #292c32;
+    --mail-text: #e9ebee;
+    --mail-muted: #a5acb7;
+    --mail-line: #3b4048;
+    --mail-hover: #343942;
+    --mail-accent: #69aaff;
+    --mail-card: #272b32;
+    --mail-selection: #33465f;
+    --mail-selection-line: #5789be;
+    --mail-sidebar-item: #2d3239;
+    --mail-sidebar-selected: #34465b;
+  }
+}
+
+/* One quiet top bar. Keep its controls usable. */
+#unifiedToolbarContainer,
+#toolbar-menubar {
+  background: var(--mail-toolbar) !important;
+  color: var(--mail-text) !important;
+}
+
+unified-toolbar {
+  border-block-end: 1px solid var(--mail-line) !important;
+}
+
+/* The buttons in this row are Betterbird's own client-side window controls. */
+#unifiedToolbarContainer > .titlebar-buttonbox-container {
+  display: none !important;
+}
+
+/* Flat, rounded tabs instead of the stock bevel and underline. */
+#tabs-toolbar {
+  background: var(--mail-toolbar) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-block-end: 1px solid var(--mail-line);
+  padding: 3px 5px 4px !important;
+}
+
+#tabmail-tabs,
+#tabmail-arrowscrollbox {
+  border: 0 !important;
+}
+
+.tabmail-tab {
+  color: var(--mail-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  margin-inline-end: 5px !important;
+}
+
+.tabmail-tab:hover {
+  background: var(--mail-hover) !important;
+}
+
+.tabmail-tab[selected="true"] {
+  color: var(--mail-text) !important;
+  background: var(--mail-surface) !important;
+  border-color: var(--mail-line) !important;
+  box-shadow: 0 1px 3px color-mix(in srgb, black 9%, transparent) !important;
+}
+
+.tabmail-tab .tab-background,
+.tabmail-tab .tab-background[selected="true"] {
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: inherit !important;
+}
+
+.tabmail-tab .tab-line {
+  display: none !important;
+}
+
+#unifiedToolbar .toolbar-button,
+#unifiedToolbar .unified-toolbar-button {
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+
+/* Sidebar: individual folder surfaces, with Compose as the persistent action. */
+#folderPane {
+  --sidebar-background: var(--mail-sidebar);
+  --sidebar-color: var(--mail-text);
+  border-inline-end: 1px solid var(--mail-line);
+}
+
+#folderTree {
+  padding: 4px 5px 12px !important;
+}
+
+/* Keep the account's expand control visible, but make it a quiet label. */
+#folderTree li[data-server-key="server4"] > .container {
+  color: var(--mail-muted);
+  font-size: 0.82rem;
+  min-block-size: 23px;
+  margin-block-start: 1px !important;
+}
+
+#folderTree li[data-server-key="server4"] ul {
+  --indent: calc(16px * (var(--depth) - 1)) !important;
+}
+
+#folderTree li[is="folder-tree-row"]:not([data-server-type]) > .container {
+  background: var(--mail-sidebar-item);
+  border: 1px solid var(--mail-line);
+  border-radius: 9px;
+  margin: 2px 0 3px !important;
+  min-block-size: 30px;
+  box-shadow: 0 1px 1px color-mix(in srgb, black 4%, transparent);
+}
+
+#folderTree li[is="folder-tree-row"]:not([data-server-type]) > .container:hover {
+  background: var(--mail-hover);
+  border-color: var(--mail-selection-line);
+}
+
+#folderTree li[is="folder-tree-row"].selected:not([data-server-type]) > .container,
+#folderTree:focus-within li[is="folder-tree-row"].selected:not([data-server-type]) > .container {
+  background: var(--mail-sidebar-selected);
+  border-color: var(--mail-selection-line);
+  box-shadow: inset 3px 0 var(--mail-accent);
+}
+
+#folderTree li[data-server-type] > .container {
+  margin-block-start: 7px;
+}
+
+#folderPaneHeaderBar {
+  padding: 7px 10px !important;
+}
+
+#folderPaneGetMessages {
+  display: none !important;
+}
+
+#folderPaneWriteMessage {
+  background-color: transparent !important;
+  color: var(--mail-accent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 7px !important;
+}
+
+#folderPaneWriteMessage:hover {
+  background-color: var(--mail-hover) !important;
+}
+
+/* A little air around each message, with a rounded selection surface. */
+#threadPane {
+  --layout-background-0: var(--mail-surface);
+  --layout-background-1: var(--mail-surface);
+  --tree-view-bg: var(--mail-surface);
+  --tree-view-color: var(--mail-text);
+  background: var(--mail-surface);
+  border-inline-end: 1px solid var(--mail-line);
+}
+
+#threadPaneHeaderBar {
+  min-block-size: 42px;
+  padding-inline: 10px !important;
+  border-block-end: 1px solid var(--mail-line) !important;
+}
+
+#threadPaneFolderName {
+  font-size: 1.08rem !important;
+  font-weight: 650 !important;
+}
+
+#threadPaneFolderCountContainer {
+  color: var(--mail-muted);
+}
+
+#threadTree[rows="thread-card"] {
+  padding-block: 0 !important;
+}
+
+#threadTree .card-layout {
+  background: transparent !important;
+  color: var(--mail-text) !important;
+}
+
+#threadTree .card-layout > td {
+  background: transparent !important;
+}
+
+#threadTree .card-layout .card-container {
+  background: var(--mail-card);
+  border: 1px solid var(--mail-line);
+  border-radius: 10px;
+  margin: 3px 6px;
+  padding: 3px 8px;
+}
+
+#threadTree .card-layout:hover .card-container {
+  background: var(--mail-hover);
+}
+
+#threadTree .card-layout.selected .card-container {
+  background: var(--mail-selection);
+  border-color: var(--mail-selection-line);
+}
+
+/* Secondary controls appear when the header is approached or focused. */
+#threadPaneQuickFilterButton,
+#threadPaneDisplayButton,
+#folderPaneMoreButton {
+  opacity: 0.12;
+  transition: opacity 120ms ease;
+}
+
+#threadPaneHeaderBar:hover :is(#threadPaneQuickFilterButton, #threadPaneDisplayButton),
+#threadPaneHeaderBar :is(#threadPaneQuickFilterButton, #threadPaneDisplayButton):focus-visible,
+#folderPaneHeaderBar:hover #folderPaneMoreButton,
+#folderPaneMoreButton:focus-visible {
+  opacity: 1;
+}
+
+#messagePane,
+#messagepanebox,
+#msgHeaderView {
+  background: var(--mail-surface) !important;
+  color: var(--mail-text) !important;
+}
+
+.message-header-container {
+  padding: 10px 14px !important;
+  row-gap: 3px !important;
+}
+
+#header-view-toolbar {
+  opacity: 0.08;
+  transition: opacity 120ms ease;
+}
+
+/* Message actions remain in the message context menu. */
+#hdrArchiveButton,
+#hdrJunkButton,
+#hdrTrashButton,
+#showCustomHeaders {
+  display: none !important;
+}
+
+#msgHeaderView:hover #header-view-toolbar,
+#header-view-toolbar:focus-within {
+  opacity: 1;
+}
